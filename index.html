@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Realtime Chat</title>
+
+  <style>
+    body {
+      background: #1e1e1e;
+      color: white;
+      font-family: Arial;
+      padding: 20px;
+    }
+
+    #messages {
+      height: 400px;
+      overflow-y: auto;
+      border: 1px solid #555;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    input {
+      width: 80%;
+      padding: 10px;
+    }
+
+    button {
+      padding: 10px;
+    }
+
+    #messages div {
+  background: #2d2d2d;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+  </style>
+</head>
+<body>
+
+<h1>Realtime Chat</h1>
+
+<div id="messages"></div>
+
+<input id="messageInput" placeholder="Type message..." />
+<button id="sendBtn">Send</button>
+
+<script>
+const socket = new WebSocket("ws://localhost:3000");
+
+const messages = document.getElementById("messages");
+const input = document.getElementById("messageInput");
+const sendBtn = document.getElementById("sendBtn");
+
+sendBtn.onclick = () => {
+  if (input.value.trim() !== "") {
+    const username = prompt("Enter username:");
+
+sendBtn.onclick = () => {
+  if (input.value.trim() !== "") {
+
+    const data = {
+      user: username,
+      text: input.value
+    };
+
+    socket.send(JSON.stringify(data));
+
+    input.value = "";
+  }
+};
+    input.value = "";
+  }
+};
+
+socket.onmessage = (event) => {
+  const div = document.createElement("div");
+
+  const data = JSON.parse(event.data);
+
+div.textContent = `${data.user}: ${data.text}`;
+
+  messages.appendChild(div);
+
+  messages.scrollTop = messages.scrollHeight;
+};
+</script>
+
+</body>
+</html>
